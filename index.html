@@ -1,73 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Harbor Run — Boat Game</title>
+  <title>가위바위보</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="ui">
-    <div class="hud">
-      <div class="stat">
-        <span class="label">Speed</span>
-        <span id="speed">0</span>
-        <span class="unit">kn</span>
+  <div id="app">
+    <h1 class="title">가위바위보</h1>
+
+    <div class="scoreboard">
+      <div class="score-box win">
+        <span class="score-label">승</span>
+        <span id="wins">0</span>
       </div>
-      <div class="stat">
-        <span class="label">Score</span>
-        <span id="score">0</span>
+      <div class="score-box draw">
+        <span class="score-label">무</span>
+        <span id="draws">0</span>
       </div>
-      <div class="stat timer-stat">
-        <span class="label">Time</span>
-        <span id="timer">0:20</span>
-      </div>
-    </div>
-    <div id="overlay">
-      <div class="panel">
-        <h1>Harbor Run</h1>
-        <p>Each shift lasts 20 seconds. Earn score from crates, then buy upgrades between shifts!</p>
-        <ul class="controls">
-          <li><kbd>W</kbd> / <kbd>↑</kbd> — throttle</li>
-          <li><kbd>S</kbd> / <kbd>↓</kbd> — reverse</li>
-          <li><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> — turn</li>
-          <li><kbd>Space</kbd> — boost</li>
-          <li class="mobile-only">📱 On mobile — drag to steer, ⚡ to boost</li>
-        </ul>
-        <ul class="buoy-legend">
-          <li><span class="dot red"></span> Red buoys — random bounce + 1 sec stun</li>
-          <li>☠ Pyramid (top-right) — instant death if touched</li>
-        </ul>
-        <button id="start-btn" class="primary-btn">Cast Off ⛵</button>
+      <div class="score-box lose">
+        <span class="score-label">패</span>
+        <span id="losses">0</span>
       </div>
     </div>
-    <div id="gameover" class="hidden">
-      <div class="panel">
-        <h1>Shipwrecked!</h1>
-        <p id="gameover-sub"></p>
-        <p>Final score: <strong id="final-score">0</strong></p>
-        <button id="restart-btn" class="primary-btn">Try Again</button>
+
+    <div class="arena">
+      <div class="side player-side">
+        <div class="side-label">나</div>
+        <div id="player-choice" class="choice-display">❓</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side computer-side">
+        <div class="side-label">컴퓨터</div>
+        <div id="computer-choice" class="choice-display">❓</div>
       </div>
     </div>
-    <div id="upgrade-screen" class="hidden">
-      <div class="panel panel-wide">
-        <h1>Harbor Shop</h1>
-        <p class="round-summary">
-          Round <strong id="round-num">1</strong> complete —
-          you have <strong id="round-score">0</strong> points
-        </p>
-        <p class="upgrade-prompt">Buy upgrades with your score, then start the next shift:</p>
-        <div id="upgrade-cards" class="upgrade-grid"></div>
-        <button id="shop-continue-btn" class="primary-btn shop-continue">Next Shift ⛵</button>
-      </div>
+
+    <div id="result-banner" class="result-banner hidden"></div>
+
+    <div class="buttons">
+      <button class="choice-btn" data-choice="scissors" aria-label="가위">
+        <span class="emoji">✌️</span>
+        <span class="name">가위</span>
+      </button>
+      <button class="choice-btn" data-choice="rock" aria-label="바위">
+        <span class="emoji">✊</span>
+        <span class="name">바위</span>
+      </button>
+      <button class="choice-btn" data-choice="paper" aria-label="보">
+        <span class="emoji">🖐️</span>
+        <span class="name">보</span>
+      </button>
     </div>
-    <div id="touch-controls" class="hidden">
-      <button type="button" class="touch-btn touch-boost" data-key="Space" aria-label="Boost">⚡<span>BOOST</span></button>
-    </div>
+
+    <button id="reset-btn" class="reset-btn">초기화</button>
   </div>
-  <canvas id="game"></canvas>
   <script src="game.js"></script>
 </body>
 </html>
